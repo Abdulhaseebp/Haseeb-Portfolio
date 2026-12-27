@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northstar Case Study — HASEEB P.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { max-width:100%; overflow-x:hidden; }
+    body { background:#0a0a0a; color:#ffffff; font-family:'Plus Jakarta Sans',sans-serif; }
+    .font-display { font-family:'Syne',sans-serif; }
+    .font-mono { font-family:'IBM Plex Mono',monospace; }
+    .hero-display { font-size:clamp(2rem,8.8vw,6.1rem); line-height:0.96; letter-spacing:-0.025em; }
+    #scroll-progress { position:fixed; top:0; left:0; height:3px; width:0%; background:#ffffff; z-index:100; }
+    .marquee-track { display:flex; width:max-content; animation:marquee 24s linear infinite; }
+    @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+    .case-card { background:#131313; border:1px solid rgba(255,255,255,0.14); transition:border-color .25s,transform .25s; }
+    .case-card:hover { border-color:#ffffff; transform:translateY(-2px); }
+    .btn-mono { background:#ffffff; color:#0a0a0a; font-weight:700; }
+    .case-pill.active { background:#ffffff; color:#0a0a0a; border-color:#ffffff; font-weight:700; }
+    .original-shot-card { background:#18121d; border:1.5px solid rgba(192,132,252,.45); }
+    .color-circle { width:18px; height:18px; border-radius:9999px; display:inline-block; border:1.5px solid rgba(255,255,255,.45); }
+    @keyframes heroEnter { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+    .hero-enter { animation:heroEnter .5s ease-out both; }
+  </style>
+</head>
+<body class="selection:bg-white selection:text-[#0a0a0a]">
+  <div id="scroll-progress"></div>
+
+  <header class="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-5xl">
+    <div class="backdrop-blur-xl bg-[#131313]/90 border border-white/15 rounded-full px-4 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between shadow-2xl">
+      <a href="./index.html" class="flex items-center gap-2.5 leading-none min-w-0">
+        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-white inline-block shrink-0"></span>
+        <span class="flex flex-col min-w-0">
+          <span class="font-display font-extrabold text-sm sm:text-lg tracking-tight text-white truncate">HASEEB P.</span>
+          <span class="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.18em] text-[#a3a3a3] mt-0.5 truncate">UI/UX · No-Code Dev</span>
+        </span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#b3b3b3]">
+        <a href="./work.html" class="hover:text-white transition">Selected Work</a>
+        <a href="./index.html#about" class="hover:text-white transition">Info</a>
+      </nav>
+      <a href="./book.html" class="btn-mono text-xs sm:text-[14px] px-4 sm:px-5 py-2 rounded-full">Book Slot</a>
+    </div>
+  </header>
+
+  <section class="hero-enter pt-28 sm:pt-36 pb-20 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="flex flex-wrap items-center justify-end gap-2 mb-8 font-mono text-xs uppercase tracking-widest">
+      <a href="./case-grandbull.html" class="case-pill px-3.5 py-1.5 rounded-full border border-white/20">01 · Grandbull</a>
+      <a href="./case-northstar.html" class="case-pill active px-3.5 py-1.5 rounded-full border border-white/20">02 · Northstar</a>
+      <a href="./case-finops.html" class="case-pill px-3.5 py-1.5 rounded-full border border-white/20">03 · FinOps</a>
+    </div>
+
+    <h1 class="font-display hero-display font-extrabold uppercase mb-10">Corporate Tech<br /><span class="text-[#a3a3a3]">Redesign.</span></h1>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
+      <div class="case-card rounded-2xl p-5"><p class="font-mono text-[11px] uppercase text-[#9a999a]">Client</p><p class="font-display text-lg font-bold mt-1">Northstar Cloud</p></div>
+      <div class="case-card rounded-2xl p-5"><p class="font-mono text-[11px] uppercase text-[#9a999a]">Role</p><p class="font-display text-lg font-bold mt-1">Lead UI/UX &amp; Framer</p></div>
+      <div class="case-card rounded-2xl p-5"><p class="font-mono text-[11px] uppercase text-[#9a999a]">Timeline</p><p class="font-display text-lg font-bold mt-1">3 Weeks</p></div>
+      <div class="case-card rounded-2xl p-5"><p class="font-mono text-[11px] uppercase text-[#9a999a]">Deliverables</p><p class="font-display text-lg font-bold mt-1">Audit · UI · Framer</p></div>
+      <div class="case-card rounded-2xl p-5"><p class="font-mono text-[11px] uppercase text-[#9a999a]">Palette</p><p class="font-display text-lg font-bold mt-1">Obsidian · White · Volt</p></div>
+    </div>
+
+    <div class="case-card rounded-3xl p-6 sm:p-10 mb-12">
+      <div class="flex items-center justify-between mb-6">
+        <span class="px-4 py-2 rounded-xl bg-white text-[#0a0a0a] font-display font-extrabold text-xs uppercase">NORTHSTAR</span>
+        <div class="flex items-center gap-2"><span class="color-circle" style="background:#0a0a0a"></span><span class="color-circle" style="background:#fff"></span><span class="color-circle" style="background:#d4ff00"></span></div>
+      </div>
+      <p class="text-lg sm:text-2xl leading-relaxed">As Lead UI/UX &amp; Framer Builder, I consolidated a 14-page enterprise site into clear tiers, guided demo routing, and reusable component tokens.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-6 mb-12">
+      <figure class="original-shot-card rounded-2xl p-3"><div class="aspect-[16/10] rounded-xl bg-[#18181b] flex items-center justify-center font-mono text-xs mb-3">01 · HERO &amp; TIERS</div><figcaption class="font-mono text-xs flex justify-between"><span>01 · Hero &amp; Tiers</span><span class="text-purple-200">Above-the-fold positioning</span></figcaption></figure>
+      <figure class="original-shot-card rounded-2xl p-3"><div class="aspect-[16/10] rounded-xl bg-[#18181b] flex items-center justify-center font-mono text-xs mb-3">02 · WORKFLOW TABS</div><figcaption class="font-mono text-xs flex justify-between"><span>02 · Workflow Tabs</span><span class="text-purple-200">Persona-based filters</span></figcaption></figure>
+      <figure class="original-shot-card rounded-2xl p-3"><div class="aspect-[16/10] rounded-xl bg-[#18181b] flex items-center justify-center font-mono text-xs mb-3">03 · MATRIX VIEW</div><figcaption class="font-mono text-xs flex justify-between"><span>03 · Matrix View</span><span class="text-purple-200">Plan &amp; SLA comparison</span></figcaption></figure>
+      <figure class="original-shot-card rounded-2xl p-3"><div class="aspect-[16/10] rounded-xl bg-[#18181b] flex items-center justify-center font-mono text-xs mb-3">04 · DEMO INTAKE</div><figcaption class="font-mono text-xs flex justify-between"><span>04 · Demo Intake</span><span class="text-purple-200">Guided routing form</span></figcaption></figure>
+    </div>
+
+    <div class="py-4 border-y border-white/15 bg-white text-[#0a0a0a] overflow-hidden rounded-xl mb-12">
+      <div class="marquee-track font-display font-extrabold text-lg uppercase">
+        <span class="mx-8">+42% DEMO REQUESTS —</span><span class="mx-8">DESIGN SYSTEM TOKENS —</span><span class="mx-8">3-WEEK SHIP —</span><span class="mx-8">FRAMER PRODUCTION —</span>
+        <span class="mx-8">+42% DEMO REQUESTS —</span><span class="mx-8">DESIGN SYSTEM TOKENS —</span><span class="mx-8">3-WEEK SHIP —</span><span class="mx-8">FRAMER PRODUCTION —</span>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-6 mb-8">
+      <article class="md:col-span-6 case-card rounded-3xl p-6 sm:p-8"><p class="font-mono text-xs uppercase text-[#9a999a] mb-3">Before</p><ul class="space-y-2 text-sm text-[#b3b3b3]"><li>• Enterprise buyers could not identify tier fit within 10 seconds.</li><li>• Repetitive jargon across 14 fragmented pages.</li><li>• Mobile CTAs buried below long accordions.</li></ul></article>
+      <article class="md:col-span-6 case-card rounded-3xl p-6 sm:p-8"><p class="font-mono text-xs uppercase text-white mb-3">After</p><ul class="space-y-2 text-sm text-[#e5e5e5]"><li>• Above-the-fold positioning paired with interactive use-case filters.</li><li>• Modular Framer cards marketing can duplicate without dev queues.</li><li>• Sticky demo actions and concise tier comparison tables.</li></ul></article>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-6">
+      <div class="md:col-span-8 case-card rounded-3xl p-6 sm:p-10"><blockquote class="font-display text-2xl sm:text-3xl font-bold mb-3">“Clearer story, faster demo requests.”</blockquote><p class="font-mono text-xs uppercase text-[#9a999a]">— Northstar Cloud · Role: Lead UI/UX &amp; Framer Builder</p></div>
+      <a href="./book.html" class="md:col-span-4 rounded-3xl p-6 sm:p-8 flex flex-col justify-between bg-white text-[#0a0a0a]"><div><p class="font-mono text-xs uppercase font-semibold">Next Step</p><h3 class="font-display text-2xl font-extrabold mt-2">Need a Product Flow?</h3></div><div class="flex justify-between font-mono text-xs font-bold uppercase border-t border-black/20 pt-4 mt-8"><span>Book a Slot</span><span>↗</span></div></a>
+    </div>
+  </section>
+
+  <script>window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('scroll-progress').style.width=(h>0?(window.scrollY/h)*100:0)+'%';},{passive:true});</script>
+</body>
+</html>

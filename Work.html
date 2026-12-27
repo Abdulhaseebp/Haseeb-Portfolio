@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selected Work — HASEEB P.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b0b0c; --surface:#141416; --ink:#f4f3ef; --volt:#d4ff00; --line:rgba(244,243,239,0.12); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { max-width:100%; overflow-x:hidden; }
+    body { background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',sans-serif; }
+    .font-display { font-family:'Syne',sans-serif; }
+    .font-mono { font-family:'IBM Plex Mono',monospace; }
+    .page-display { font-size:clamp(1.9rem,8vw,5.1rem); line-height:0.96; letter-spacing:-0.025em; }
+    #scroll-progress { position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,#d4ff00,#ffffff); z-index:100; }
+    .studio-card { background:var(--surface); border:1px solid var(--line); transition:border-color .25s,transform .25s; }
+    .studio-card:hover { border-color:var(--volt); transform:translateY(-2px); }
+    .btn-volt { background:var(--volt); color:#0b0b0c; font-weight:700; }
+    .filter-pill.active { background:var(--volt); color:#0b0b0c; border-color:var(--volt); font-weight:700; }
+    @keyframes heroEnter { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+    .hero-enter { animation:heroEnter .5s ease-out both; }
+  </style>
+</head>
+<body class="selection:bg-[#d4ff00] selection:text-[#0b0b0c]">
+  <div id="scroll-progress"></div>
+
+  <header class="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-5xl">
+    <div class="backdrop-blur-xl bg-[#141416]/85 border border-white/15 rounded-full px-4 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between shadow-2xl">
+      <a href="./index.html" class="flex items-center gap-2.5 leading-none min-w-0">
+        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#d4ff00] inline-block animate-pulse shrink-0"></span>
+        <span class="flex flex-col min-w-0">
+          <span class="font-display font-extrabold text-sm sm:text-lg tracking-tight text-[#f4f3ef] truncate">HASEEB P.</span>
+          <span class="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.18em] text-[#d4ff00] mt-0.5 truncate">UI/UX · No-Code Dev</span>
+        </span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#d4d3ce]">
+        <a href="./work.html" class="text-[#d4ff00]">Selected Work</a>
+        <a href="./index.html#about" class="hover:text-[#d4ff00] transition">Info</a>
+      </nav>
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="live-clock" class="hidden sm:inline font-mono text-xs text-[#9a9994]">--:-- IST</span>
+        <a href="./book.html" class="btn-volt text-xs sm:text-[14px] px-4 sm:px-5 py-2 rounded-full">Book Slot</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-enter min-h-screen pt-28 sm:pt-32 pb-24 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="flex items-center justify-end gap-4 mb-6 font-mono text-xs uppercase tracking-widest">
+      <span class="text-[#d4ff00]">Archive // 2025–2026</span>
+    </div>
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <h1 class="font-display page-display font-extrabold uppercase">Selected <span class="text-[#d4ff00]">Work.</span></h1>
+      <div class="flex flex-wrap gap-2 font-mono text-xs">
+        <button type="button" onclick="filterWork('all', this)" class="filter-pill active px-4 py-2 rounded-full border border-white/15 cursor-pointer">All</button>
+        <button type="button" onclick="filterWork('web', this)" class="filter-pill px-4 py-2 rounded-full border border-white/15 cursor-pointer">Web &amp; Framer</button>
+        <button type="button" onclick="filterWork('product', this)" class="filter-pill px-4 py-2 rounded-full border border-white/15 cursor-pointer">Product UI</button>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-6">
+      <article data-cat="product" class="work-card md:col-span-6 studio-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="aspect-[16/10] rounded-2xl bg-[#1e1e22] border border-white/10 mb-5 flex items-center justify-center font-mono text-xs text-[#d8b4fe]">01 / GRANDBULL TABLET APP</div>
+          <p class="font-mono text-[11px] text-[#d4ff00] uppercase tracking-widest mb-2">Role: UI/UX Designer</p>
+          <div class="flex items-center justify-between gap-4 mb-3">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold">Grandbull Projects LLP</h2>
+            <span class="font-mono text-xs text-[#9a9994]">2026</span>
+          </div>
+          <p class="text-sm text-[#b2b1ac] leading-relaxed mb-6">End-to-end tablet screens covering sign-in, 4-digit PIN unlock, multi-party KYC, receipt preview, and SIP calculator.</p>
+        </div>
+        <div class="flex items-center justify-between pt-5 border-t border-white/10 font-mono text-xs">
+          <span class="text-[#9a9994]">TABLET · FIGMA · UX</span>
+          <a href="./case-grandbull.html" class="text-[#d4ff00] hover:underline">READ CASE STUDY ↗</a>
+        </div>
+      </article>
+
+      <article data-cat="web" class="work-card md:col-span-6 studio-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="aspect-[16/10] rounded-2xl bg-[#1e1e22] border border-white/10 mb-5 flex items-center justify-center font-mono text-xs text-[#d4ff00]">02 / CORPORATE TECH REDESIGN</div>
+          <p class="font-mono text-[11px] text-[#d4ff00] uppercase tracking-widest mb-2">Role: Lead UI/UX &amp; Framer Builder</p>
+          <div class="flex items-center justify-between gap-4 mb-3">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold">Corporate Tech Redesign</h2>
+            <span class="font-mono text-xs text-[#9a9994]">2026</span>
+          </div>
+          <p class="text-sm text-[#b2b1ac] leading-relaxed mb-6">Full positioning overhaul, mobile conversion architecture, and Framer build with zero dev bottlenecks.</p>
+        </div>
+        <div class="flex items-center justify-between pt-5 border-t border-white/10 font-mono text-xs">
+          <span class="text-[#9a9994]">WEB · FRAMER · UX</span>
+          <a href="./case-northstar.html" class="text-[#d4ff00] hover:underline">READ CASE STUDY ↗</a>
+        </div>
+      </article>
+
+      <article data-cat="product" class="work-card md:col-span-6 studio-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="aspect-[16/10] rounded-2xl bg-[#1e1e22] border border-white/10 mb-5 flex items-center justify-center font-mono text-xs text-[#f4f3ef]">03 / FINOPS TABLET SUITE</div>
+          <p class="font-mono text-[11px] text-[#d4ff00] uppercase tracking-widest mb-2">Role: Product UI &amp; Design Systems</p>
+          <div class="flex items-center justify-between gap-4 mb-3">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold">FinOps Tablet Suite</h2>
+            <span class="font-mono text-xs text-[#9a9994]">2025</span>
+          </div>
+          <p class="text-sm text-[#b2b1ac] leading-relaxed mb-6">Touch-first tablet dashboard simplifying expense approvals, budgets, and live analytics.</p>
+        </div>
+        <div class="flex items-center justify-between pt-5 border-t border-white/10 font-mono text-xs">
+          <span class="text-[#9a9994]">SAAS · FIGMA · TOKENS</span>
+          <a href="./case-finops.html" class="text-[#d4ff00] hover:underline">READ CASE STUDY ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    function updateClock(){const el=document.getElementById('live-clock');if(!el)return;const d=new Date();el.textContent=d.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false})+' IST';}
+    updateClock();setInterval(updateClock,10000);
+    window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('scroll-progress').style.width=(h>0?(window.scrollY/h)*100:0)+'%';},{passive:true});
+    function filterWork(cat,btn){document.querySelectorAll('.filter-pill').forEach(el=>el.classList.remove('active'));if(btn)btn.classList.add('active');document.querySelectorAll('.work-card').forEach(card=>card.classList.toggle('hidden',cat!=='all'&&card.dataset.cat!==cat));}
+  </script>
+</body>
+</html>

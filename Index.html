@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HASEEB P. — UI/UX &amp; No-Code Dev</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b0b0c; --surface:#141416; --ink:#f4f3ef; --muted:#9a9994; --volt:#d4ff00; --line:rgba(244,243,239,0.12); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { max-width:100%; overflow-x:hidden; }
+    body { background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',sans-serif; transition:background-color .25s,color .25s; }
+    .font-display { font-family:'Syne',sans-serif; }
+    .font-mono { font-family:'IBM Plex Mono',monospace; }
+    .hero-display { font-size:clamp(2rem,8.8vw,6.1rem); line-height:0.96; letter-spacing:-0.025em; }
+    .section-display { font-size:clamp(1.7rem,6.2vw,3.75rem); line-height:1.02; letter-spacing:-0.02em; }
+    #scroll-progress { position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,#d4ff00,#ffffff); z-index:100; box-shadow:0 0 12px rgba(212,255,0,.7); transition:width .08s linear; }
+    .noise-overlay { position:fixed; inset:0; pointer-events:none; z-index:98; opacity:.035; background-image:radial-gradient(#fff 1px,transparent 0); background-size:24px 24px; }
+    .marquee-track { display:flex; width:max-content; animation:marquee 24s linear infinite; will-change:transform; }
+    .marquee-track:hover { animation-play-state:paused; }
+    @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+    @keyframes heroEnter { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+    .hero-enter { animation:heroEnter .55s ease-out both; }
+    .hero-enter-delay { animation:heroEnter .65s ease-out .08s both; }
+
+    @keyframes h2oPulse { 0%,100%{box-shadow:0 0 0 0 rgba(212,255,0,.45)} 50%{box-shadow:0 0 0 8px rgba(212,255,0,0)} }
+    .h2o-badge { animation:h2oPulse 2.8s ease-in-out infinite; }
+    @keyframes hydrationCelebrate {
+      0%{transform:scale(1);box-shadow:0 12px 30px rgba(212,255,0,.12);border-color:rgba(212,255,0,.62)}
+      22%{transform:scale(1.024);box-shadow:0 0 46px rgba(212,255,0,.58);border-color:#d4ff00}
+      52%{transform:scale(.994);box-shadow:0 0 32px rgba(56,189,248,.38);border-color:#7dd3fc}
+      78%{transform:scale(1.01);box-shadow:0 0 22px rgba(212,255,0,.3);border-color:#fff}
+      100%{transform:scale(1);box-shadow:0 12px 34px rgba(212,255,0,.18);border-color:rgba(212,255,0,.85)}
+    }
+    .hydration-celebrate { animation:hydrationCelebrate 1.15s cubic-bezier(.22,1,.36,1); background:linear-gradient(135deg,rgba(212,255,0,.24) 0%,rgba(14,165,233,.14) 50%,rgba(20,20,22,.96) 100%) !important; }
+    @keyframes shimmerSweep { 0%{transform:translateX(-120%) skewX(-18deg);opacity:0} 25%{opacity:.7} 100%{transform:translateX(220%) skewX(-18deg);opacity:0} }
+    .water-shimmer { position:absolute; inset:0; width:45%; background:linear-gradient(90deg,transparent,rgba(212,255,0,.28),rgba(255,255,255,.22),transparent); pointer-events:none; z-index:8; animation:shimmerSweep 1.1s cubic-bezier(.16,1,.3,1) forwards; }
+    @keyframes rippleWave { 0%{opacity:.72;transform:translate(-50%,-50%) scale(.15)} 100%{opacity:0;transform:translate(-50%,-50%) scale(3.2)} }
+    .water-ripple { position:absolute; left:50%; top:50%; width:190px; height:190px; border-radius:9999px; border:2px solid rgba(212,255,0,.8); background:radial-gradient(circle,rgba(212,255,0,.2) 0%,transparent 70%); pointer-events:none; z-index:10; animation:rippleWave 1.1s cubic-bezier(.16,1,.3,1) forwards; }
+    .water-ripple-delay { animation-delay:.16s; border-color:rgba(125,211,252,.65); }
+    @keyframes badgePop { 0%{transform:scale(1) rotate(0)} 35%{transform:scale(1.32) rotate(-14deg)} 70%{transform:scale(1.12) rotate(8deg)} 100%{transform:scale(1) rotate(0)} }
+    .h2o-pop { animation:badgePop .78s cubic-bezier(.22,1,.36,1); background:#d4ff00 !important; color:#0b0b0c !important; box-shadow:0 0 26px rgba(212,255,0,.9) !important; }
+    @keyframes floatSpark { 0%{opacity:0;transform:translate(-50%,8px) scale(.5) rotate(0)} 20%{opacity:1} 100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-74px) scale(1.35) rotate(var(--rot))} }
+    .water-spark { position:absolute; pointer-events:none; font-size:18px; z-index:25; filter:drop-shadow(0 0 9px rgba(212,255,0,.7)); animation:floatSpark 1.15s cubic-bezier(.22,1,.36,1) forwards; }
+
+    .reveal,.reveal-left,.reveal-right { opacity:0; transform:translateY(18px); transition:opacity .45s ease-out,transform .45s ease-out; }
+    .reveal.visible,.reveal-left.visible,.reveal-right.visible { opacity:1; transform:translateY(0); }
+    .delay-1{transition-delay:.05s} .delay-2{transition-delay:.1s} .delay-3{transition-delay:.15s}
+
+    .studio-card { background:var(--surface); border:1px solid var(--line); transition:border-color .25s,transform .25s; }
+    .studio-card:hover { border-color:var(--volt); transform:translateY(-2px); }
+    .hydration-balanced { background:linear-gradient(135deg,rgba(212,255,0,.13) 0%,rgba(20,20,22,.96) 60%); border:1px solid rgba(212,255,0,.62); box-shadow:0 12px 30px rgba(212,255,0,.1); }
+    .btn-volt { background:var(--volt); color:#0b0b0c; font-weight:700; transition:all .2s; }
+    .btn-volt:hover:not(:disabled) { background:#ffffff; }
+    .scope-pill.active { background:var(--volt); color:#0b0b0c; border-color:var(--volt); font-weight:700; }
+    ::-webkit-scrollbar{width:6px} ::-webkit-scrollbar-track{background:var(--bg)} ::-webkit-scrollbar-thumb{background:var(--volt)}
+  </style>
+</head>
+<body class="selection:bg-[#d4ff00] selection:text-[#0b0b0c]">
+  <div id="scroll-progress"></div>
+  <div class="noise-overlay"></div>
+
+  <header class="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-5xl">
+    <div class="backdrop-blur-xl bg-[#141416]/85 border border-white/15 rounded-full px-4 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between shadow-2xl">
+      <a href="./index.html" class="flex items-center gap-2.5 leading-none min-w-0">
+        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#d4ff00] inline-block animate-pulse shrink-0"></span>
+        <span class="flex flex-col min-w-0">
+          <span class="font-display font-extrabold text-sm sm:text-lg tracking-tight text-[#f4f3ef] truncate">HASEEB P.</span>
+          <span class="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.18em] text-[#d4ff00] mt-0.5 truncate">UI/UX · No-Code Dev</span>
+        </span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#d4d3ce]">
+        <a href="./work.html" class="hover:text-[#d4ff00] transition">Selected Work</a>
+        <a href="#about" class="hover:text-[#d4ff00] transition">Info</a>
+      </nav>
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="live-clock" class="hidden sm:inline font-mono text-xs text-[#9a9994]">--:-- IST</span>
+        <a href="./book.html" class="btn-volt text-xs sm:text-[14px] px-4 sm:px-5 py-2 rounded-full">Book Slot</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="top" class="min-h-screen pt-24 sm:pt-28 pb-12 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col justify-between gap-6">
+      <div class="hero-enter">
+        <div class="flex flex-wrap items-center gap-3 mb-5 font-mono text-[10px] sm:text-xs uppercase tracking-widest">
+          <span class="px-3 py-1 rounded-full border border-[#d4ff00]/40 text-[#d4ff00] bg-[#d4ff00]/10">● Open for Q1 2027 Projects</span>
+          <span class="text-[#9a9994]">Bengaluru, IN — Worldwide</span>
+        </div>
+        <h1 class="font-display hero-display font-extrabold uppercase text-[#f4f3ef]">
+          Digital<br /><span class="text-[#d4ff00]">Product</span> &amp;<br />Interface Craft.
+        </h1>
+      </div>
+
+      <div id="hydration-banner" class="hero-enter-delay hydration-balanced relative overflow-hidden rounded-2xl px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+        <div class="flex items-start sm:items-center gap-3 min-w-0 relative z-20">
+          <span id="h2o-badge-icon" class="h2o-badge w-9 h-9 rounded-full bg-[#d4ff00] text-[#0b0b0c] font-mono text-xs font-extrabold flex items-center justify-center shrink-0">H2O</span>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider">
+              <span class="px-2 py-0.5 rounded bg-[#d4ff00] text-[#0b0b0c] font-bold">WATER CHECK</span>
+              <span id="hydration-question" class="text-[#d4ff00]">Drunk water in the last hour?</span>
+              <span id="hydration-tag" class="text-[#c7c6c0]">· PRO LIFE</span>
+              <span id="water-reminder-badge" class="hidden px-2.5 py-0.5 rounded-full bg-white text-[#0b0b0c] font-bold">Drink water in 1 hr</span>
+            </div>
+            <p id="hydration-text" class="text-[12px] sm:text-[13px] text-[#ecebe6] mt-0.5">Hydration keeps pro focus sharp — drink water within 1 hr.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 font-mono text-xs shrink-0 relative z-20">
+          <button id="water-yes-btn" type="button" onclick="logWater('yes')" class="btn-volt px-3.5 py-1.5 rounded-full cursor-pointer">Yes</button>
+          <button type="button" onclick="cycleWaterTip()" class="px-3.5 py-1.5 rounded-full border border-white/20 text-[#e6e5e0] hover:border-[#d4ff00] hover:text-[#d4ff00] transition cursor-pointer">Next Tip</button>
+        </div>
+      </div>
+
+      <div class="studio-card rounded-3xl p-4 sm:p-7">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-white/10">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-[#d4ff00]">Client Scope Preview // What You Get</p>
+            <p class="text-xs sm:text-sm text-[#c7c6c0] mt-1">Select your goal to see typical turnaround, deliverables, and commercial focus.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <button type="button" onclick="selectScope('redesign', this)" class="scope-pill active px-4 py-2 rounded-full border border-white/15 cursor-pointer">Website Redesign</button>
+            <button type="button" onclick="selectScope('product', this)" class="scope-pill px-4 py-2 rounded-full border border-white/15 cursor-pointer">SaaS / App UI</button>
+            <button type="button" onclick="selectScope('landing', this)" class="scope-pill px-4 py-2 rounded-full border border-white/15 cursor-pointer">Launch Page</button>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-4 sm:gap-5 pt-5">
+          <div class="p-4 rounded-2xl bg-black/40 border border-white/10">
+            <p class="font-mono text-[11px] uppercase text-[#9a9994]">Typical Timeline</p>
+            <p id="scope-time" class="font-display text-2xl font-bold text-[#d4ff00] mt-1">2–3 Weeks</p>
+            <p id="scope-time-note" class="text-xs text-[#b2b1ac] mt-1">Weekly async check-ins + Loom walkthroughs.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-black/40 border border-white/10">
+            <p class="font-mono text-[11px] uppercase text-[#9a9994]">Deliverables</p>
+            <p id="scope-deliv" class="font-display text-lg font-bold text-white mt-1">UX Audit · Figma System · Framer</p>
+            <p id="scope-deliv-note" class="text-xs text-[#b2b1ac] mt-1">Ready for launch without dev bottlenecks.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-black/40 border border-white/10 flex flex-col justify-between">
+            <div>
+              <p class="font-mono text-[11px] uppercase text-[#9a9994]">Business Outcome</p>
+              <p id="scope-goal" class="text-xs sm:text-sm text-[#f4f3ef] mt-1">Clearer positioning, stronger trust on mobile, and higher inbound inquiries.</p>
+            </div>
+            <a href="./book.html" class="font-mono text-xs text-[#d4ff00] hover:underline mt-3 inline-block">REQUEST THIS SCOPE ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-white/10 grid md:grid-cols-12 gap-6 items-end">
+        <div class="md:col-span-6">
+          <p class="text-sm sm:text-lg text-[#c7c6c0] max-w-lg leading-relaxed">
+            I’m Abdul Haseeb — an independent freelance UI designer &amp; No-Code creator helping founders and brands turn complex offerings into clear, revenue-ready interfaces.
+          </p>
+        </div>
+        <div class="md:col-span-6 flex flex-wrap md:justify-end gap-3 sm:gap-4">
+          <a href="./work.html" class="btn-volt px-6 sm:px-7 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm uppercase tracking-wider">View Work ↘</a>
+          <a href="./book.html" class="px-6 sm:px-7 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm uppercase tracking-wider border border-white/20 hover:border-[#d4ff00] hover:text-[#d4ff00] transition">Start a Brief</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="py-4 sm:py-5 border-y border-white/10 bg-[#d4ff00] text-[#0b0b0c] overflow-hidden">
+      <div class="marquee-track font-display font-extrabold text-base sm:text-2xl uppercase tracking-tight">
+        <span class="mx-8">HIGHER CONVERSIONS ✦</span><span class="mx-8">CLEAR POSITIONING ✦</span><span class="mx-8">FASTER LAUNCHES ✦</span><span class="mx-8">SCALABLE UI SYSTEMS ✦</span><span class="mx-8">DIRECT EXECUTION ✦</span>
+        <span class="mx-8">HIGHER CONVERSIONS ✦</span><span class="mx-8">CLEAR POSITIONING ✦</span><span class="mx-8">FASTER LAUNCHES ✦</span><span class="mx-8">SCALABLE UI SYSTEMS ✦</span><span class="mx-8">DIRECT EXECUTION ✦</span>
+      </div>
+    </div>
+
+    <section id="services" class="py-20 px-4 sm:px-6 max-w-7xl mx-auto">
+      <div class="reveal mb-12">
+        <p class="font-mono text-xs text-[#d4ff00] uppercase tracking-widest mb-3">01 / Capabilities</p>
+        <h2 class="font-display section-display font-bold uppercase">What I Deliver</h2>
+      </div>
+      <div class="divide-y divide-white/10 border-y border-white/10">
+        <div class="reveal delay-1 py-7 grid md:grid-cols-12 gap-3 items-center hover:bg-white/[0.02] px-3 transition">
+          <span class="md:col-span-1 font-mono text-sm text-[#d4ff00]">01</span>
+          <h3 class="md:col-span-4 font-display text-2xl font-bold">UI Product Design</h3>
+          <p class="md:col-span-7 text-sm sm:text-base text-[#b2b1ac]">Web apps, mobile interfaces, wireframes, and interactive Figma prototypes built around real user behavior.</p>
+        </div>
+        <div class="reveal delay-2 py-7 grid md:grid-cols-12 gap-3 items-center hover:bg-white/[0.02] px-3 transition">
+          <span class="md:col-span-1 font-mono text-sm text-[#d4ff00]">02</span>
+          <h3 class="md:col-span-4 font-display text-2xl font-bold">No-Code, Front End &amp; AI</h3>
+          <p class="md:col-span-7 text-sm sm:text-base text-[#b2b1ac]">Fast, animated websites in Framer, Webflow, clean front-end builds, and AI-assisted workflows—ready to ship without dev bottlenecks.</p>
+        </div>
+        <div class="reveal delay-3 py-7 grid md:grid-cols-12 gap-3 items-center hover:bg-white/[0.02] px-3 transition">
+          <span class="md:col-span-1 font-mono text-sm text-[#d4ff00]">03</span>
+          <h3 class="md:col-span-4 font-display text-2xl font-bold">UX Audit &amp; Redesign</h3>
+          <p class="md:col-span-7 text-sm sm:text-base text-[#b2b1ac]">Identifying usability friction in existing sites or products and redesigning key flows to boost clarity &amp; conversions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="py-20 px-4 sm:px-6 max-w-7xl mx-auto border-t border-white/10">
+      <div class="grid md:grid-cols-12 gap-6">
+        <div class="reveal-left delay-1 md:col-span-8 studio-card rounded-3xl p-6 sm:p-12">
+          <p class="font-mono text-xs text-[#d4ff00] uppercase tracking-widest mb-4">02 / Info</p>
+          <h2 class="font-display text-2xl sm:text-5xl font-bold leading-tight mb-6">Direct collaboration. Sharp execution. Zero agency fluff.</h2>
+          <p class="text-sm sm:text-base text-[#b2b1ac] leading-relaxed max-w-2xl">Whether you're launching a fresh MVP or refreshing an outdated corporate site, you work directly with me from discovery to live deployment—combining clean visual direction with functional UX thinking and AI-assisted front-end craft.</p>
+        </div>
+        <div class="reveal-right delay-2 md:col-span-4 rounded-3xl p-6 sm:p-8 flex flex-col justify-between bg-[#d4ff00] text-[#0b0b0c] border border-[#d4ff00]">
+          <p class="font-mono text-xs uppercase tracking-widest font-semibold">Core Stack</p>
+          <ul class="space-y-2 font-display text-xl font-bold my-6">
+            <li>Figma</li><li>Framer</li><li>Webflow</li><li>Front End</li><li>AI</li><li>Design Systems</li><li>Prototyping</li>
+          </ul>
+          <p class="font-mono text-xs uppercase opacity-75">Available Freelance</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-20 px-4 sm:px-6 max-w-7xl mx-auto border-t border-white/10">
+      <div class="reveal">
+        <p class="font-mono text-xs text-[#d4ff00] uppercase tracking-widest mb-4">03 / Let’s Collaborate</p>
+        <h2 class="font-display hero-display font-extrabold uppercase mb-10">
+          Have a project?<br /><button type="button" onclick="openDirectEmail()" class="text-[#d4ff00] hover:underline cursor-pointer uppercase text-left">Let’s talk ↗</button>
+        </h2>
+        <div class="flex flex-wrap gap-4 mb-14">
+          <button type="button" onclick="openDirectEmail()" class="btn-volt px-7 py-4 rounded-full text-xs sm:text-sm uppercase tracking-wider cursor-pointer">Direct Email ↗</button>
+          <a href="https://wa.me/919946994899" target="_blank" rel="noopener noreferrer" class="px-7 py-4 rounded-full text-xs sm:text-sm uppercase tracking-wider border border-white/20 hover:border-[#d4ff00] hover:text-[#d4ff00] transition">WhatsApp Direct</a>
+          <a href="./book.html" class="px-7 py-4 rounded-full text-xs sm:text-sm uppercase tracking-wider border border-[#d4ff00]/40 text-[#d4ff00] hover:bg-[#d4ff00]/10 transition">Book a Slot ↗</a>
+        </div>
+        <footer class="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-xs text-[#9a9994]">
+          <p>© 2026 HASEEB P. · UI/UX · NO-CODE DEV</p>
+          <div class="flex gap-6">
+            <a href="./work.html" class="hover:text-[#d4ff00] transition">SELECTED WORK</a>
+            <a href="./book.html" class="hover:text-[#d4ff00] transition">BOOK SLOT</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function openDirectEmail(){window.location.href=`mailto:hello@hirehaseeb.in?subject=${encodeURIComponent('Project Inquiry — HASEEB P.')}`;}
+    function updateClock(){const el=document.getElementById('live-clock');if(!el)return;const d=new Date();el.textContent=d.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false})+' IST';}
+    updateClock();setInterval(updateClock,10000);
+    window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('scroll-progress').style.width=(h>0?(window.scrollY/h)*100:0)+'%';},{passive:true});
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.05});
+    document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>{if(el.getBoundingClientRect().top<(window.innerHeight||900)*.98)el.classList.add('visible');io.observe(el);});
+
+    const scopeData={
+      redesign:{time:'2–3 Weeks',timeNote:'Weekly async check-ins + Loom walkthroughs.',deliv:'UX Audit · Figma System · Framer',delivNote:'Ready for launch without dev bottlenecks.',goal:'Clearer positioning, stronger trust on mobile, and higher inbound inquiries.'},
+      product:{time:'3–6 Weeks',timeNote:'Sprint-based flows with stakeholder sign-offs.',deliv:'User Flows · Interactive Prototype · Tokens',delivNote:'Developer-ready components and edge states.',goal:'Faster onboarding, fewer support tickets, and cleaner retention.'},
+      landing:{time:'1–2 Weeks',timeNote:'Focused narrative structure + responsive QA.',deliv:'Conversion Copy Wireframe · UI · Live Build',delivNote:'Built for campaigns, launches, and demos.',goal:'Sharper value proposition and higher demo/waitlist sign-ups.'}
+    };
+    function selectScope(k,btn){document.querySelectorAll('.scope-pill').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const d=scopeData[k];document.getElementById('scope-time').textContent=d.time;document.getElementById('scope-time-note').textContent=d.timeNote;document.getElementById('scope-deliv').textContent=d.deliv;document.getElementById('scope-deliv-note').textContent=d.delivNote;document.getElementById('scope-goal').textContent=d.goal;}
+    const tips=[{tag:'PRO LIFE',msg:'Hydration keeps pro focus sharp — drink water within 1 hr.'},{tag:'CLARITY',msg:'Water curbs fatigue on calls — sip within 1 hr.'},{tag:'OUTPUT',msg:'Steady sips keep pace even — drink within 1 hr.'},{tag:'BALANCE',msg:'Match coffee with water — next glass in 1 hr.'}];
+    const msgs=['Love that discipline — staying hydrated keeps your mind sharp. Next sip in 1 hr!','Great habit! Clean hydration = better craft. Enjoy the next hour.','Respect — consistent water breaks beat burnout every time. Check back in 1 hr.'];
+    let tipIdx=0,logged=false,timer=null;
+    function cycleWaterTip(){tipIdx=(tipIdx+1)%tips.length;document.getElementById('hydration-tag').textContent='· '+tips[tipIdx].tag;document.getElementById('hydration-text').textContent=tips[tipIdx].msg;}
+    function triggerWaterCelebration(){
+      const banner=document.getElementById('hydration-banner'),badge=document.getElementById('h2o-badge-icon');if(!banner)return;
+      banner.classList.remove('hydration-celebrate');void banner.offsetWidth;banner.classList.add('hydration-celebrate');
+      const shimmer=document.createElement('span');shimmer.className='water-shimmer';banner.appendChild(shimmer);setTimeout(()=>shimmer.remove(),1150);
+      ['','water-ripple-delay'].forEach((cls,i)=>{const r=document.createElement('span');r.className='water-ripple '+cls;banner.appendChild(r);setTimeout(()=>r.remove(),1150+i*150);});
+      if(badge){badge.classList.add('h2o-pop');badge.textContent='✓';setTimeout(()=>{badge.textContent='H2O';badge.classList.remove('h2o-pop');},1300);}
+      [{icon:'💧',left:'15%',dx:'-24px',rot:'-20deg'},{icon:'✨',left:'45%',dx:'6px',rot:'20deg'},{icon:'🌊',left:'78%',dx:'26px',rot:'-16deg'}].forEach((s,i)=>{const sp=document.createElement('span');sp.className='water-spark';sp.textContent=s.icon;sp.style.left=s.left;sp.style.bottom='10px';sp.style.animationDelay=(i*60)+'ms';sp.style.setProperty('--dx',s.dx);sp.style.setProperty('--rot',s.rot);banner.appendChild(sp);setTimeout(()=>sp.remove(),1250);});
+    }
+    function logWater(a){
+      if(a!=='yes'||logged)return;logged=true;
+      document.getElementById('water-reminder-badge')?.classList.add('hidden');
+      document.getElementById('hydration-question')?.remove();
+      const b=document.getElementById('water-yes-btn');b.disabled=true;b.textContent='Hydrated';b.classList.add('opacity-80','cursor-default');
+      document.getElementById('hydration-tag').textContent='· APPRECIATED';
+      document.getElementById('hydration-text').textContent=msgs[Math.floor(Math.random()*msgs.length)];
+      triggerWaterCelebration();
+      clearTimeout(timer);timer=setTimeout(()=>document.getElementById('water-reminder-badge')?.classList.remove('hidden'),3600000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinOps Case Study — HASEEB P.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { max-width:100%; overflow-x:hidden; }
+    body { background:#0a0a0a; color:#ffffff; font-family:'Plus Jakarta Sans',sans-serif; }
+    .font-display { font-family:'Syne',sans-serif; }
+    .font-mono { font-family:'IBM Plex Mono',monospace; }
+    .hero-display { font-size:clamp(2rem,8.8vw,6.1rem); line-height:0.96; letter-spacing:-0.025em; }
+    #scroll-progress { position:fixed; top:0; left:0; height:3px; width:0%; background:#ffffff; z-index:100; }
+    .marquee-track { display:flex; width:max-content; animation:marquee 24s linear infinite; }
+    @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+    .case-card { background:#131313; border:1px solid rgba(255,255,255,0.14); transition:border-color .25s,transform .25s; }
+    .case-card:hover { border-color:#ffffff; transform:translateY(-2px); }
+    .btn-mono { background:#ffffff; color:#0a0a0a; font-weight:700; }
+    .case-pill.active { background:#ffffff; color:#0a0a0a; border-color:#ffffff; font-weight:700; }
+    .original-shot-card { background:#18121d; border:1.5px solid rgba(192,132,252,.45); }
+    .color-circle { width:18px; height:18px; border-radius:9999px; display:inline-block; border:1.5px solid rgba(255,255,255,.45); }
+    @keyframes heroEnter { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+    .hero-enter { animation:heroEnter .5s ease-out both; }
+  </style>
+</head>
+<body class="selection:bg-white selection:text-[#0a0a0a]">
+  <div id="scroll-progress"></div>
+
+  <header class="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-5xl">
+    <div class="backdrop-blur-xl bg-[#131313]/90 border border-white/15 rounded-full px-4 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between shadow-2xl">
+      <a href="./index.html" class="flex items-center gap-2.5 leading-none min-w-0">
+        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-white inline-block shrink-0"></span>
+        <span class="flex flex-col min-w-0">
+          <span class="font-display font-extrabold text-sm sm:text-lg tracking-tight text-white truncate">HASEEB P.</span>
+          <span class="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.18em] text-[#a3a3a3] mt-0.5 truncate">UI/UX · No-Code Dev</span>
+        </span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#b3b3b3]">
+        <a href="./work.html" class="hover:text-white transition">Selected Work</a>
+        <a href="./index.html#about" class="hover:text-white transition">Info</a>
+      </nav>
+      <a href="./book.html" class="btn-mono text-xs sm:text-[14px] px-4 sm:px-5 py-2 rounded-full">Book Slot</a>
+    </div>
+  </header>
+
+  <section class="hero-enter pt-28 sm:pt-36 pb-20 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="flex flex-wrap items-center justify-end gap-2 mb-8 font-mono text-xs uppercase tracking-widest">
+      <a href="./case-grandbull.html" class="case-pill px-3.5 py-1.5 rounded-full border border-white/20">01 · Grandbull</a>
+      <a href="./case-northstar.html" class="case-pill px-3.5 py-1.5 rounded-full border border-white/20">02 · Northstar</a>
+      <a href="./case-finops.html" class="case-pill active px-3.5 py-1.5 rounded-full border border-white/20">03 · FinOps</a>
+    </div>
+
+    <h1 class="font-display hero-display font-extrabold uppercase mb-10">FinOps Suite<br /><span class="text-[#d4ff00]">Multi-Screen.</span></h1>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
+      <div class="case-card rounded-2xl p-5"><p class="font-mono text-[11px] uppercase text-[#9a999a]">Client</p><p class="font-display text-lg font-bold mt-1">FinOps Ops Team</p></div>
+      <div class="case-card rounded-2xl p-5"><p class="font-mono text-[11px] uppercase text-[#9a999a]">Role</p><p class="font-display text-lg font-bold mt-1">Product UI &amp; Tokens</p></div>
+      <div class="case-card rounded-2xl p-5"><p class="font-mono text-[11px] uppercase text-[#9a999a]">Timeline</p><p class="font-display text-lg font-bold mt-1">4 Weeks</p></div>
+      <div class="case-card rounded-2xl p-5"><p class="font-mono text-[11px] uppercase text-[#9a999a]">Breakpoints</p><p class="font-display text-lg font-bold mt-1">Desktop · Tablet · Mobile</p></div>
+      <div class="case-card rounded-2xl p-5"><p class="font-mono text-[11px] uppercase text-[#9a999a]">Palette</p><p class="font-display text-lg font-bold mt-1">Charcoal · Volt · Sky</p></div>
+    </div>
+
+    <div class="case-card rounded-3xl p-6 sm:p-10 mb-12">
+      <div class="flex items-center justify-between mb-6">
+        <span class="px-4 py-2 rounded-xl bg-white text-[#0a0a0a] font-display font-extrabold text-xs uppercase">FINOPS</span>
+        <div class="flex items-center gap-2"><span class="color-circle" style="background:#141416"></span><span class="color-circle" style="background:#d4ff00"></span><span class="color-circle" style="background:#38bdf8"></span></div>
+      </div>
+      <p class="text-lg sm:text-2xl leading-relaxed">As Product UI &amp; Design Systems Designer, I built a responsive workspace across desktop, tablet, and mobile for expense approvals and budgets.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-start mb-12">
+      <figure class="original-shot-card rounded-2xl p-3"><div class="aspect-[16/10] rounded-xl bg-[#18181b] flex items-center justify-center font-mono text-xs mb-3">01 · DESKTOP OPS</div><figcaption class="font-mono text-[11px] flex justify-between"><span>01 · Desktop Ops</span><span class="text-purple-200">Audit table</span></figcaption></figure>
+      <figure class="original-shot-card rounded-2xl p-3"><div class="aspect-[3/4] rounded-xl bg-[#18181b] flex items-center justify-center font-mono text-xs mb-3">02 · TABLET QUEUE</div><figcaption class="font-mono text-[11px] flex justify-between"><span>02 · Tablet Queue</span><span class="text-purple-200">Split view</span></figcaption></figure>
+      <figure class="original-shot-card rounded-2xl p-3"><div class="aspect-[9/16] rounded-xl bg-[#18181b] flex items-center justify-center font-mono text-xs mb-3">03 · MOBILE APPROVE</div><figcaption class="font-mono text-[11px] flex justify-between"><span>03 · Mobile Approve</span><span class="text-purple-200">Sign-off card</span></figcaption></figure>
+      <figure class="original-shot-card rounded-2xl p-3"><div class="aspect-[9/16] rounded-xl bg-[#18181b] flex items-center justify-center font-mono text-xs mb-3">04 · MOBILE ALERTS</div><figcaption class="font-mono text-[11px] flex justify-between"><span>04 · Mobile Alerts</span><span class="text-purple-200">Flag drawer</span></figcaption></figure>
+    </div>
+
+    <div class="py-4 border-y border-white/15 bg-white text-[#0a0a0a] overflow-hidden rounded-xl mb-12">
+      <div class="marquee-track font-display font-extrabold text-lg uppercase">
+        <span class="mx-8">ALL SCREEN SIZES —</span><span class="mx-8">APPROVAL QUEUES —</span><span class="mx-8">BUDGET GUARDRAILS —</span><span class="mx-8">TOKENIZED TABLES —</span><span class="mx-8">LIVE VARIANCE —</span>
+        <span class="mx-8">ALL SCREEN SIZES —</span><span class="mx-8">APPROVAL QUEUES —</span><span class="mx-8">BUDGET GUARDRAILS —</span><span class="mx-8">TOKENIZED TABLES —</span><span class="mx-8">LIVE VARIANCE —</span>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-6 mb-8">
+      <article class="md:col-span-6 case-card rounded-3xl p-6 sm:p-8"><p class="font-mono text-xs uppercase text-[#9a999a] mb-3">Before</p><ul class="space-y-2 text-sm text-[#b3b3b3]"><li>• Finance leads exported CSVs just to approve routine spend.</li><li>• Missing context on policy breaches during mobile reviews.</li><li>• Dense desktop tables broke touch targets on tablets.</li></ul></article>
+      <article class="md:col-span-6 case-card rounded-3xl p-6 sm:p-8"><p class="font-mono text-xs uppercase text-white mb-3">After</p><ul class="space-y-2 text-sm text-[#e5e5e5]"><li>• Swipe-friendly approval queue with policy flags up front.</li><li>• Live burn-rate gauges paired with department caps.</li><li>• Reusable status badges, drawers, and audit trails.</li></ul></article>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-6">
+      <div class="md:col-span-8 case-card rounded-3xl p-6 sm:p-10"><blockquote class="font-display text-2xl sm:text-3xl font-bold mb-3">“Approvals moved from end-of-week catch-up to daily flow.”</blockquote><p class="font-mono text-xs uppercase text-[#9a999a]">— FinOps Ops Team · Role: Product UI &amp; Design Systems</p></div>
+      <a href="./book.html" class="md:col-span-4 rounded-3xl p-6 sm:p-8 flex flex-col justify-between bg-white text-[#0a0a0a]"><div><p class="font-mono text-xs uppercase font-semibold">Next Step</p><h3 class="font-display text-2xl font-extrabold mt-2">Need a Product Flow?</h3></div><div class="flex justify-between font-mono text-xs font-bold uppercase border-t border-black/20 pt-4 mt-8"><span>Book a Slot</span><span>↗</span></div></a>
+    </div>
+  </section>
+
+  <script>window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('scroll-progress').style.width=(h>0?(window.scrollY/h)*100:0)+'%';},{passive:true});</script>
+</body>
+</html>

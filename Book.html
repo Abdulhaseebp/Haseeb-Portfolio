@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Slot — HASEEB P.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b0b0c; --surface:#141416; --ink:#f4f3ef; --volt:#d4ff00; --line:rgba(244,243,239,0.12); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { max-width:100%; overflow-x:hidden; }
+    body { background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',sans-serif; }
+    .font-display { font-family:'Syne',sans-serif; }
+    .font-mono { font-family:'IBM Plex Mono',monospace; }
+    .hero-display { font-size:clamp(2rem,8.8vw,6.1rem); line-height:0.96; letter-spacing:-0.025em; }
+    #scroll-progress { position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,#d4ff00,#ffffff); z-index:100; }
+    .studio-card { background:var(--surface); border:1px solid var(--line); }
+    .btn-volt { background:var(--volt); color:#0b0b0c; font-weight:700; }
+    .option-pill.active,.window-pill.active,.date-chip.active { background:var(--volt); color:#0b0b0c; border-color:var(--volt); font-weight:700; }
+    .slot-card.active { border-color:var(--volt); background:rgba(212,255,0,.09); }
+    .slot-card.reserved { border-color:rgba(244,243,239,.16); background:rgba(255,255,255,.03); opacity:.72; }
+    .field-input { width:100%; background:rgba(11,11,12,.72); border:1px solid rgba(244,243,239,.16); border-radius:16px; padding:13px 15px; color:#f4f3ef; font-size:14px; outline:none; }
+    .field-input:focus { border-color:var(--volt); }
+    input[type="date"]::-webkit-calendar-picker-indicator { filter:invert(1); cursor:pointer; }
+    @keyframes heroEnter { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+    .hero-enter { animation:heroEnter .5s ease-out both; }
+  </style>
+</head>
+<body class="selection:bg-[#d4ff00] selection:text-[#0b0b0c]">
+  <div id="scroll-progress"></div>
+
+  <header class="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-5xl">
+    <div class="backdrop-blur-xl bg-[#141416]/85 border border-white/15 rounded-full px-4 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between shadow-2xl">
+      <a href="./index.html" class="flex items-center gap-2.5 leading-none min-w-0">
+        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#d4ff00] inline-block animate-pulse shrink-0"></span>
+        <span class="flex flex-col min-w-0">
+          <span class="font-display font-extrabold text-sm sm:text-lg tracking-tight text-[#f4f3ef] truncate">HASEEB P.</span>
+          <span class="font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.18em] text-[#d4ff00] mt-0.5 truncate">UI/UX · No-Code Dev</span>
+        </span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#d4d3ce]">
+        <a href="./work.html" class="hover:text-[#d4ff00] transition">Selected Work</a>
+        <a href="./index.html#about" class="hover:text-[#d4ff00] transition">Info</a>
+      </nav>
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="live-clock" class="hidden sm:inline font-mono text-xs text-[#9a9994]">--:-- IST</span>
+        <a href="./index.html" class="btn-volt text-xs sm:text-[14px] px-4 sm:px-5 py-2 rounded-full">Home</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-enter min-h-screen pt-28 sm:pt-32 pb-24 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 font-mono text-xs uppercase tracking-widest">
+      <span class="px-3.5 py-1.5 rounded-full border border-[#d4ff00]/40 text-[#d4ff00] bg-[#d4ff00]/10">● Open for Q1 2027 Projects</span>
+      <span class="text-[#9a9994]">Bengaluru, IN — Worldwide</span>
+    </div>
+    <h1 class="font-display hero-display font-extrabold uppercase mb-8">Reserve Your<br /><span class="text-[#d4ff00]">Design Slot.</span></h1>
+
+    <div id="slot-status-banner" class="studio-card rounded-3xl px-6 py-4 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-[#d4ff00]/35">
+      <div class="flex items-center gap-3.5">
+        <span id="status-badge" class="px-3 py-1 rounded-full bg-[#d4ff00]/15 border border-[#d4ff00]/40 text-[#d4ff00] font-mono text-xs">AVAILABLE</span>
+        <div>
+          <p id="status-title" class="font-mono text-xs uppercase tracking-widest text-[#d4ff00]">Tue · 11:30 IST Is Open</p>
+          <p id="status-desc" class="text-sm text-[#e6e5e0]">Choose your preferred date and contact window below to lock this brief.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <form class="lg:col-span-7 studio-card rounded-3xl p-6 sm:p-9 space-y-7">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-[#d4ff00] mb-3">01 / Scope</p>
+          <div class="flex flex-wrap gap-2.5 font-mono text-xs">
+            <button type="button" data-scope="Website Redesign" onclick="setScope(this)" class="option-pill active px-4 py-2.5 rounded-full border border-white/15 cursor-pointer">Website Redesign</button>
+            <button type="button" data-scope="SaaS / App UI" onclick="setScope(this)" class="option-pill px-4 py-2.5 rounded-full border border-white/15 cursor-pointer">SaaS / App UI</button>
+            <button type="button" data-scope="Launch Page" onclick="setScope(this)" class="option-pill px-4 py-2.5 rounded-full border border-white/15 cursor-pointer">Launch Page</button>
+            <button type="button" data-scope="UX Audit" onclick="setScope(this)" class="option-pill px-4 py-2.5 rounded-full border border-white/15 cursor-pointer">UX Audit</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-[#d4ff00] mb-3">02 / Pick Date &amp; Discovery Slot</p>
+          <div class="grid sm:grid-cols-12 gap-3 mb-4 items-center">
+            <div class="sm:col-span-5"><input id="booking-date" type="date" class="field-input font-mono text-xs" onchange="updateSummary()" /></div>
+            <div class="sm:col-span-7 flex flex-wrap gap-2 font-mono text-xs">
+              <button type="button" onclick="setQuickDate(0,this)" class="date-chip active px-3.5 py-2.5 rounded-full border border-white/15 cursor-pointer">Today</button>
+              <button type="button" onclick="setQuickDate(1,this)" class="date-chip px-3.5 py-2.5 rounded-full border border-white/15 cursor-pointer">Tomorrow</button>
+              <button type="button" onclick="setQuickDate(7,this)" class="date-chip px-3.5 py-2.5 rounded-full border border-white/15 cursor-pointer">+7 Days</button>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3 font-mono text-xs">
+            <button type="button" id="slot-tue" onclick="selectSlot('tue')" class="slot-card active p-4 rounded-2xl border border-white/15 text-left cursor-pointer"><div class="flex justify-between mb-1"><span class="text-white font-semibold">Tue · 11:30 IST</span><span class="text-[#d4ff00]">OPEN</span></div><p class="text-[11px] text-[#9a9994]">Discovery &amp; scope fit</p></button>
+            <button type="button" id="slot-wed" onclick="selectSlot('wed')" class="slot-card reserved p-4 rounded-2xl border border-white/15 text-left cursor-pointer"><div class="flex justify-between mb-1"><span class="text-white font-semibold">Wed · 16:00 IST</span><span class="px-2 py-0.5 rounded bg-white/10">RESERVED</span></div><p class="text-[11px] text-[#9a9994]">Booked by Client #104</p></button>
+            <button type="button" id="slot-thu" onclick="selectSlot('thu')" class="slot-card p-4 rounded-2xl border border-white/15 text-left cursor-pointer"><div class="flex justify-between mb-1"><span class="text-white font-semibold">Thu · 19:30 IST</span><span class="text-[#d4ff00]">OPEN</span></div><p class="text-[11px] text-[#9a9994]">Global / IST evening</p></button>
+          </div>
+        </div>
+
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-[#d4ff00] mb-3">03 / Client Contact Window</p>
+          <div class="flex flex-wrap gap-2.5 font-mono text-xs mb-3">
+            <button type="button" data-window="Morning (09:30–12:00 IST)" onclick="setWindow(this)" class="window-pill active px-4 py-2.5 rounded-full border border-white/15 cursor-pointer">Morning · 09:30–12:00 IST</button>
+            <button type="button" data-window="Afternoon (13:30–17:00 IST)" onclick="setWindow(this)" class="window-pill px-4 py-2.5 rounded-full border border-white/15 cursor-pointer">Afternoon · 13:30–17:00 IST</button>
+            <button type="button" data-window="Evening (18:30–21:30 IST)" onclick="setWindow(this)" class="window-pill px-4 py-2.5 rounded-full border border-white/15 cursor-pointer">Evening · 18:30–21:30 IST</button>
+          </div>
+          <input id="custom-window" type="text" placeholder="Optional: exact preferred time or timezone" class="field-input" oninput="updateSummary()" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input id="client-name" type="text" placeholder="Your Name" class="field-input" oninput="updateSummary()" />
+          <input id="client-email" type="email" placeholder="Work Email" class="field-input" oninput="updateSummary()" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <select id="client-budget" class="field-input" onchange="updateSummary()"><option>$1.5k – $3k</option><option selected>$3k – $6k</option><option>$6k+</option></select>
+          <input id="client-timeline" type="text" value="Within 3–4 weeks" class="field-input" oninput="updateSummary()" />
+        </div>
+        <textarea id="client-notes" rows="4" placeholder="Project context &amp; goal" class="field-input" oninput="updateSummary()"></textarea>
+
+        <div class="flex flex-wrap gap-3">
+          <a id="mailto-cta" href="#" class="btn-volt px-7 py-3.5 rounded-full text-xs sm:text-sm uppercase tracking-wider">Open Prefilled Email ↗</a>
+          <button type="button" onclick="copyBrief()" class="px-6 py-3.5 rounded-full text-xs sm:text-sm font-mono uppercase border border-white/20 cursor-pointer"><span id="copy-label">Copy Brief</span></button>
+          <a id="whatsapp-cta" href="https://wa.me/919946994899" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full text-xs sm:text-sm font-mono uppercase border border-white/15 text-[#c7c6c0]">WhatsApp</a>
+        </div>
+      </form>
+
+      <div class="lg:col-span-5 space-y-6">
+        <div class="studio-card rounded-3xl p-6 sm:p-7">
+          <p class="font-mono text-xs uppercase tracking-widest text-[#d4ff00] mb-4">Live Brief Preview</p>
+          <pre id="brief-preview" class="font-mono text-xs leading-relaxed text-[#e6e5e0] bg-black/50 border border-white/10 rounded-2xl p-5 whitespace-pre-wrap"></pre>
+        </div>
+        <div class="rounded-3xl p-6 sm:p-7 bg-[#d4ff00] text-[#0b0b0c]">
+          <p class="font-mono text-xs uppercase tracking-widest font-semibold mb-3">What Happens Next</p>
+          <ul class="space-y-3 text-sm font-medium">
+            <li>01. I reach out inside your selected contact window.</li>
+            <li>02. Fixed milestone proposal within 24 hours.</li>
+            <li>03. Direct Figma + Framer delivery—zero agency layers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const slots={tue:{id:'slot-tue',label:'Tue · 11:30 IST',reserved:false},wed:{id:'slot-wed',label:'Wed · 16:00 IST',reserved:true},thu:{id:'slot-thu',label:'Thu · 19:30 IST',reserved:false}};
+    let scope='Website Redesign',slotKey='tue',win='Morning (09:30–12:00 IST)';
+    function iso(o=0){const d=new Date();d.setDate(d.getDate()+o);return d.toISOString().slice(0,10);}
+    document.getElementById('booking-date').value=iso(0);
+    function updateClock(){const el=document.getElementById('live-clock');if(!el)return;const d=new Date();el.textContent=d.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false})+' IST';}
+    updateClock();setInterval(updateClock,10000);
+    window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('scroll-progress').style.width=(h>0?(window.scrollY/h)*100:0)+'%';},{passive:true});
+    function setQuickDate(o,btn){document.querySelectorAll('.date-chip').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('booking-date').value=iso(o);updateSummary();}
+    function setScope(btn){document.querySelectorAll('.option-pill').forEach(b=>b.classList.remove('active'));btn.classList.add('active');scope=btn.dataset.scope;updateSummary();}
+    function setWindow(btn){document.querySelectorAll('.window-pill').forEach(b=>b.classList.remove('active'));btn.classList.add('active');win=btn.dataset.window;updateSummary();}
+    function selectSlot(k){
+      slotKey=k;const s=slots[k],cta=document.getElementById('mailto-cta');
+      Object.entries(slots).forEach(([key,val])=>document.getElementById(val.id).classList.toggle('active',key===k&&!val.reserved));
+      if(s.reserved){document.getElementById('status-badge').textContent='RESERVED';document.getElementById('status-title').textContent=s.label+' Is Already Reserved';cta.classList.add('opacity-40','pointer-events-none');}
+      else{document.getElementById('status-badge').textContent='AVAILABLE';document.getElementById('status-title').textContent=s.label+' Is Open';cta.classList.remove('opacity-40','pointer-events-none');}
+      updateSummary();
+    }
+    function buildBrief(){
+      const s=slots[slotKey],dt=document.getElementById('booking-date').value||iso(0),n=document.getElementById('client-name').value.trim()||'Client',e=document.getElementById('client-email').value.trim()||'Not provided',cw=document.getElementById('custom-window').value.trim(),w=cw?`${win} (${cw})`:win,b=document.getElementById('client-budget').value,tl=document.getElementById('client-timeline').value.trim()||'Flexible',nt=document.getElementById('client-notes').value.trim()||'Ready to walk through goals on the call.';
+      return `Name: ${n}\nEmail: ${e}\nScope: ${scope}\nPreferred Date: ${dt}\nSlot: ${s.label} [${s.reserved?'RESERVED':'AVAILABLE'}]\nContact Window: ${w}\nBudget: ${b}\nTimeline: ${tl}\nNotes: ${nt}`;
+    }
+    function updateSummary(){const b=buildBrief();document.getElementById('brief-preview').textContent=b;const enc=encodeURIComponent(b);document.getElementById('mailto-cta').href=`mailto:hello@hirehaseeb.in?subject=${encodeURIComponent('Slot Request — '+scope)}&body=${enc}`;document.getElementById('whatsapp-cta').href=`https://wa.me/919946994899?text=${enc}`;}
+    function copyBrief(){navigator.clipboard?.writeText(buildBrief());const l=document.getElementById('copy-label');l.textContent='Copied!';setTimeout(()=>l.textContent='Copy Brief',1800);}
+    updateSummary();
+  </script>
+</body>
+</html>
